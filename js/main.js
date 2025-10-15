@@ -149,7 +149,7 @@ function askAI(query, callback) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": "Bearer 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"
+      "Authorization": "Bearer YOUR-API-KEY-HERE"
     },
     body: JSON.stringify({
       model: "openai/gpt-4o-mini",
