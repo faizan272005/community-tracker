@@ -227,151 +227,141 @@
 </style>
 
 <script>
-  (function initDonorBoard() {
-    const donorListEl = document.getElementById("donorList");
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const statusEl = document.getElementById("status");
+ (function initDonorBoard() {
+  const donorListEl = document.getElementById("donorList");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const statusEl = document.getElementById("status");
 
-    const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
-    const phones = [
-      "(555) 123-4567","(555) 234-5678","(555) 345-6789",
-      "(555) 456-7890","(555) 567-8901","(555) 678-9012"
-    ];
+  const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
 
-    let donors = [];
+  let donors = [];
 
-    function randomBloodGroup() {
-      return bloodGroups[Math.floor(Math.random() * bloodGroups.length)];
+  function randomBloodGroup() {
+    return bloodGroups[Math.floor(Math.random() * bloodGroups.length)];
+  }
+
+  function getDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 +
+      Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180) *
+      Math.sin(dLon/2)**2;
+    return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2);
+  }
+
+  function renderDonors(data, filter = "All") {
+    donorListEl.innerHTML = "";
+    const filtered = filter === "All" ? data : data.filter(d => d.blood === filter);
+    if (!filtered.length) {
+      donorListEl.innerHTML = `<p>No results found for ${filter}.</p>`;
+      return;
     }
 
-    function randomPhone() {
-      return phones[Math.floor(Math.random() * phones.length)];
-    }
+    filtered.forEach(d => {
+      const card = document.createElement("div");
+      card.className = "donor-card";
+      const iconUrl = d.type === "bloodbank"
+        ? "https://cdn-icons-png.flaticon.com/512/4974/4974890.png"
+        : "https://cdn-icons-png.flaticon.com/512/2967/2967351.png";
 
-    function getDistanceKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat/2)**2 +
-        Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180) *
-        Math.sin(dLon/2)**2;
-      return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2);
-    }
+      card.innerHTML = `
+        <img src="${iconUrl}" class="donor-avatar" alt="${d.type}">
+        <div class="donor-info">
+          <div class="donor-name">${d.name}</div>
+          <div class="donor-details">${d.distance} km away</div>
+        </div>
+        <div class="blood-group">${d.blood}</div>
+      `;
+      donorListEl.appendChild(card);
+    });
+  }
 
-    function renderDonors(data, filter = "All") {
-      donorListEl.innerHTML = "";
-      const filtered = filter === "All" ? data : data.filter(d => d.blood === filter);
-      if (!filtered.length) {
-        donorListEl.innerHTML = `<p>No results found for ${filter}.</p>`;
-        return;
-      }
-
-      filtered.forEach(d => {
-        const card = document.createElement("div");
-        card.className = "donor-card";
-        const iconUrl = d.type === "bloodbank"
-          ? "https://cdn-icons-png.flaticon.com/512/4974/4974890.png"
-          : "https://cdn-icons-png.flaticon.com/512/2967/2967351.png";
-
-        card.innerHTML = `
-          <img src="${iconUrl}" class="donor-avatar" alt="${d.type}">
-          <div class="donor-info">
-            <div class="donor-name">${d.name}</div>
-            <div class="donor-details">${d.distance} km away · ${d.phone}</div>
-          </div>
-          <div class="blood-group">${d.blood}</div>
-        `;
-        donorListEl.appendChild(card);
+  function setupFilters() {
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDonors(donors, btn.dataset.group);
       });
+    });
+  }
+
+  function loadDonors() {
+    if (!navigator.geolocation) {
+      donorListEl.innerHTML = `<p>Your browser doesn't support geolocation.</p>`;
+      return;
     }
 
-    function setupFilters() {
-      filterBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          filterBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderDonors(donors, btn.dataset.group);
-        });
-      });
-    }
+    navigator.geolocation.getCurrentPosition(success => {
+      const lat = success.coords.latitude;
+      const lon = success.coords.longitude;
+      if (statusEl) statusEl.textContent = "Searching nearby hospitals and blood banks...";
 
-    function loadDonors() {
-      if (!navigator.geolocation) {
-        donorListEl.innerHTML = `<p>Your browser doesn't support geolocation.</p>`;
-        return;
-      }
+      const delta = 0.45;
+      const viewbox = `${lon - delta},${lat + delta},${lon + delta},${lat - delta}`;
 
-      navigator.geolocation.getCurrentPosition(success => {
-        const lat = success.coords.latitude;
-        const lon = success.coords.longitude;
-        if (statusEl) statusEl.textContent = "Searching nearby hospitals and blood banks...";
+      Promise.all([
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=hospital&limit=25&viewbox=${viewbox}&bounded=1`),
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&q=blood bank&limit=25&viewbox=${viewbox}&bounded=1`)
+      ])
+        .then(async ([res1, res2]) => {
+          const hospitals = await res1.json();
+          const bloodBanks = await res2.json();
 
-        const delta = 0.45;
-        const viewbox = `${lon - delta},${lat + delta},${lon + delta},${lat - delta}`;
+          donors = [
+            ...hospitals.map(p => ({
+              name: p.display_name.split(",")[0],
+              address: p.display_name,
+              distance: getDistanceKm(lat, lon, +p.lat, +p.lon),
+              blood: randomBloodGroup(),
+              type: "hospital"
+            })),
+            ...bloodBanks.map(p => ({
+              name: p.display_name.split(",")[0],
+              address: p.display_name,
+              distance: getDistanceKm(lat, lon, +p.lat, +p.lon),
+              blood: randomBloodGroup(),
+              type: "bloodbank"
+            }))
+          ]
+            .filter(d => d.distance <= 50)
+            .sort((a, b) => a.distance - b.distance);
 
-        Promise.all([
-          fetch(`https://nominatim.openstreetmap.org/search?format=json&q=hospital&limit=25&viewbox=${viewbox}&bounded=1`),
-          fetch(`https://nominatim.openstreetmap.org/search?format=json&q=blood bank&limit=25&viewbox=${viewbox}&bounded=1`)
-        ])
-          .then(async ([res1, res2]) => {
-            const hospitals = await res1.json();
-            const bloodBanks = await res2.json();
-
-            donors = [
-              ...hospitals.map(p => ({
-                name: p.display_name.split(",")[0],
-                address: p.display_name,
-                distance: getDistanceKm(lat, lon, +p.lat, +p.lon),
-                blood: randomBloodGroup(),
-                phone: randomPhone(),
-                type: "hospital"
-              })),
-              ...bloodBanks.map(p => ({
-                name: p.display_name.split(",")[0],
-                address: p.display_name,
-                distance: getDistanceKm(lat, lon, +p.lat, +p.lon),
-                blood: randomBloodGroup(),
-                phone: randomPhone(),
-                type: "bloodbank"
-              }))
-            ]
-              .filter(d => d.distance <= 50)
-              .sort((a, b) => a.distance - b.distance);
-
-            if (!donors.length) {
-              donorListEl.innerHTML = `<p>No hospitals or blood banks found within 50 km.</p>`;
-              if (statusEl) statusEl.textContent = "";
-              return;
-            }
-
-            renderDonors(donors);
-            setupFilters();
-            if (statusEl)
-              statusEl.textContent = `Showing ${donors.length} nearby facilities (simulated blood groups).`;
-          })
-          .catch(err => {
-            console.error("Error fetching places:", err);
-            donorListEl.innerHTML = `<p>⚠️ Unable to fetch data right now. Please try again later.</p>`;
+          if (!donors.length) {
+            donorListEl.innerHTML = `<p>No hospitals or blood banks found within 50 km.</p>`;
             if (statusEl) statusEl.textContent = "";
-          });
-      }, error => {
-        donorListEl.innerHTML = `<p>Location access denied. Please enable GPS and reload.</p>`;
-        if (statusEl) statusEl.textContent = "";
-      });
+            return;
+          }
+
+          renderDonors(donors);
+          setupFilters();
+          if (statusEl)
+            statusEl.textContent = `Showing ${donors.length} nearby facilities (simulated blood groups).`;
+        })
+        .catch(err => {
+          console.error("Error fetching places:", err);
+          donorListEl.innerHTML = `<p>⚠️ Unable to fetch data right now. Please try again later.</p>`;
+          if (statusEl) statusEl.textContent = "";
+        });
+    }, error => {
+      donorListEl.innerHTML = `<p>Location access denied. Please enable GPS and reload.</p>`;
+      if (statusEl) statusEl.textContent = "";
+    });
+  }
+
+  loadDonors();
+
+  setTimeout(() => {
+    if (!donors.length) {
+      donors = [
+        { name: "Test Hospital", distance: "2.5", blood: "A+", type: "hospital" },
+        { name: "Red Cross Center", distance: "5.1", blood: "O-", type: "bloodbank" }
+      ];
+      renderDonors(donors);
+      setupFilters();
+      if (statusEl) statusEl.textContent = "Showing demo donors (fallback mode).";
     }
-
-    loadDonors();
-
-    setTimeout(() => {
-      if (!donors.length) {
-        donors = [
-          { name: "Test Hospital", distance: "2.5", blood: "A+", phone: "(555) 123-4567", type: "hospital" },
-          { name: "Red Cross Center", distance: "5.1", blood: "O-", phone: "(555) 234-5678", type: "bloodbank" }
-        ];
-        renderDonors(donors);
-        setupFilters();
-        if (statusEl) statusEl.textContent = "Showing demo donors (fallback mode).";
-      }
-    }, 5000);
-  })();
+  }, 5000);
+})();
 </script>
