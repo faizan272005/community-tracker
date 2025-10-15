@@ -1,0 +1,377 @@
+<section class="donor-section" id="donors">
+  <div class="container">
+    <h2 class="section-title">Live Blood Donor Board</h2>
+    <p class="section-subtitle">Find nearby hospitals and blood banks with available donors</p>
+    <div id="status"></div>
+
+    <div class="donor-board">
+      <div class="filter-container">
+        <button class="filter-btn active" data-group="All">All</button>
+        <button class="filter-btn" data-group="A+">A+</button>
+        <button class="filter-btn" data-group="A-">A-</button>
+        <button class="filter-btn" data-group="B+">B+</button>
+        <button class="filter-btn" data-group="B-">B-</button>
+        <button class="filter-btn" data-group="O+">O+</button>
+        <button class="filter-btn" data-group="O-">O-</button>
+        <button class="filter-btn" data-group="AB+">AB+</button>
+        <button class="filter-btn" data-group="AB-">AB-</button>
+      </div>
+
+      <div id="donorList"></div>
+
+      <div class="donor-card donor-map-row">
+        <div class="donor-actions">
+          <a href="donor.html" target="_blank" class="view-map-btn">
+            <i class="fas fa-map-marker-alt"></i> View on Map
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Paste your full donor board CSS here (already included in your file) */
+  /* ... (CSS omitted here for brevity, but you can paste it all in) ... */
+  :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #f72585;
+      --light-bg: #f8f9fa;
+      --dark-text: #212529;
+      --light-text: #6c757d;
+      --danger-color: #fb5607;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .donor-section {
+      background: linear-gradient(135deg, #f5f7fb, #e9ecef);
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark-text);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--light-text);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    #status {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--secondary-color);
+      font-weight: 500;
+    }
+
+    .donor-board {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .filter-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border: 2px solid #e9ecef;
+      background: white;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary-color);
+      color: #fff;
+      border-color: var(--primary-color);
+    }
+
+    #donorList {
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    #donorList::-webkit-scrollbar {
+      width: 8px;
+    }
+    #donorList::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+    }
+    #donorList::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+
+    .donor-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .donor-card:hover {
+      transform: translateX(10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .donor-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-right: 20px;
+      object-fit: cover;
+    }
+
+    .donor-info {
+      flex-grow: 1;
+    }
+
+    .donor-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .donor-details {
+      color: var(--light-text);
+      font-size: 0.9rem;
+    }
+
+    .blood-group {
+      background: var(--danger-color);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(251,86,7,0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(251,86,7,0); }
+      100% { box-shadow: 0 0 0 0 rgba(251,86,7,0); }
+    }
+
+    .donor-map-row {
+      justify-content: center;
+      text-align: center;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .donor-map-row:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .view-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .view-map-btn:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .donor-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .donor-avatar {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+    }
+</style>
+
+<script>
+  (function initDonorBoard() {
+    const donorListEl = document.getElementById("donorList");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const statusEl = document.getElementById("status");
+
+    const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
+    const phones = [
+      "(555) 123-4567","(555) 234-5678","(555) 345-6789",
+      "(555) 456-7890","(555) 567-8901","(555) 678-9012"
+    ];
+
+    let donors = [];
+
+    function randomBloodGroup() {
+      return bloodGroups[Math.floor(Math.random() * bloodGroups.length)];
+    }
+
+    function randomPhone() {
+      return phones[Math.floor(Math.random() * phones.length)];
+    }
+
+    function getDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 +
+        Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180) *
+        Math.sin(dLon/2)**2;
+      return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2);
+    }
+
+    function renderDonors(data, filter = "All") {
+      donorListEl.innerHTML = "";
+      const filtered = filter === "All" ? data : data.filter(d => d.blood === filter);
+      if (!filtered.length) {
+        donorListEl.innerHTML = `<p>No results found for ${filter}.</p>`;
+        return;
+      }
+
+      filtered.forEach(d => {
+        const card = document.createElement("div");
+        card.className = "donor-card";
+        const iconUrl = d.type === "bloodbank"
+          ? "https://cdn-icons-png.flaticon.com/512/4974/4974890.png"
+          : "https://cdn-icons-png.flaticon.com/512/2967/2967351.png";
+
+        card.innerHTML = `
+          <img src="${iconUrl}" class="donor-avatar" alt="${d.type}">
+          <div class="donor-info">
+            <div class="donor-name">${d.name}</div>
+            <div class="donor-details">${d.distance} km away · ${d.phone}</div>
+          </div>
+          <div class="blood-group">${d.blood}</div>
+        `;
+        donorListEl.appendChild(card);
+      });
+    }
+
+    function setupFilters() {
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderDonors(donors, btn.dataset.group);
+        });
+      });
+    }
+
+    function loadDonors() {
+      if (!navigator.geolocation) {
+        donorListEl.innerHTML = `<p>Your browser doesn't support geolocation.</p>`;
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(success => {
+        const lat = success.coords.latitude;
+        const lon = success.coords.longitude;
+        if (statusEl) statusEl.textContent = "Searching nearby hospitals and blood banks...";
+
+        const delta = 0.45;
+        const viewbox = `${lon - delta},${lat + delta},${lon + delta},${lat - delta}`;
+
+        Promise.all([
+          fetch(`https://nominatim.openstreetmap.org/search?format=json&q=hospital&limit=25&viewbox=${viewbox}&bounded=1`),
+          fetch(`https://nominatim.openstreetmap.org/search?format=json&q=blood bank&limit=25&viewbox=${viewbox}&bounded=1`)
+        ])
+          .then(async ([res1, res2]) => {
+            const hospitals = await res1.json();
+            const bloodBanks = await res2.json();
+
+            donors = [
+              ...hospitals.map(p => ({
+                name: p.display_name.split(",")[0],
+                address: p.display_name,
+                distance: getDistanceKm(lat, lon, +p.lat, +p.lon),
+                blood: randomBloodGroup(),
+                phone: randomPhone(),
+                type: "hospital"
+              })),
+              ...bloodBanks.map(p => ({
+                name: p.display_name.split(",")[0],
+                address: p.display_name,
+                distance: getDistanceKm(lat, lon, +p.lat, +p.lon),
+                blood: randomBloodGroup(),
+                phone: randomPhone(),
+                type: "bloodbank"
+              }))
+            ]
+              .filter(d => d.distance <= 50)
+              .sort((a, b) => a.distance - b.distance);
+
+            if (!donors.length) {
+              donorListEl.innerHTML = `<p>No hospitals or blood banks found within 50 km.</p>`;
+              if (statusEl) statusEl.textContent = "";
+              return;
+            }
+
+            renderDonors(donors);
+            setupFilters();
+            if (statusEl)
+              statusEl.textContent = `Showing ${donors.length} nearby facilities (simulated blood groups).`;
+          })
+          .catch(err => {
+            console.error("Error fetching places:", err);
+            donorListEl.innerHTML = `<p>⚠️ Unable to fetch data right now. Please try again later.</p>`;
+            if (statusEl) statusEl.textContent = "";
+          });
+      }, error => {
+        donorListEl.innerHTML = `<p>Location access denied. Please enable GPS and reload.</p>`;
+        if (statusEl) statusEl.textContent = "";
+      });
+    }
+
+    loadDonors();
+
+    setTimeout(() => {
+      if (!donors.length) {
+        donors = [
+          { name: "Test Hospital", distance: "2.5", blood: "A+", phone: "(555) 123-4567", type: "hospital" },
+          { name: "Red Cross Center", distance: "5.1", blood: "O-", phone: "(555) 234-5678", type: "bloodbank" }
+        ];
+        renderDonors(donors);
+        setupFilters();
+        if (statusEl) statusEl.textContent = "Showing demo donors (fallback mode).";
+      }
+    }, 5000);
+  })();
+</script>

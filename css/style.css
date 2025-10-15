@@ -1,0 +1,1078 @@
+.ct-map-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.ct-btn {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ct-btn-primary { background: #0d6efd; color: #fff; }
+.ct-btn-secondary { background: #198754; color: #fff; }
+.ct-btn-danger { background: #dc3545; color: #fff; }
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #f72585;
+    --light-bg: #f8f9fa;
+    --dark-text: #212529;
+    --light-text: #6c757d;
+    --success-color: #06ffa5;
+    --warning-color: #ffbe0b;
+    --danger-color: #fb5607;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark-text);
+    background-color: #f5f7fb;
+    overflow-x: hidden;
+}
+
+/* Location Permission Modal */
+.location-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.location-modal-content {
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.location-modal-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.location-modal h3 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.location-modal p {
+    margin-bottom: 25px;
+    color: var(--light-text);
+}
+
+.location-modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.location-modal-btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.allow-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.allow-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.deny-btn {
+    background-color: #e9ecef;
+    color: var(--dark-text);
+}
+
+.deny-btn:hover {
+    background-color: #dee2e6;
+}
+
+/* Header Styles */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary-color) !important;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+    color: var(--accent-color);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--dark-text) !important;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://picsum.photos/seed/community/1920/600.jpg') center/cover;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Search Box */
+.search-container {
+    background: white;
+    border-radius: 50px;
+    padding: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    padding: 15px 20px;
+    font-size: 1rem;
+    flex-grow: 1;
+    border-radius: 50px;
+}
+
+.search-btn, .voice-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-btn:hover, .voice-btn:hover {
+    background: var(--secondary-color);
+}
+
+.voice-btn {
+    background: var(--accent-color);
+    margin-right: 5px;
+}
+
+/* Category Cards */
+.category-section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--dark-text);
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--light-text);
+    margin-bottom: 50px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.category-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.hospital-icon {
+    color: var(--danger-color);
+    background: rgba(251, 86, 7, 0.1);
+}
+
+.school-icon {
+    color: var(--primary-color);
+    background: rgba(67, 97, 238, 0.1);
+}
+
+.shelter-icon {
+    color: var(--warning-color);
+    background: rgba(255, 190, 11, 0.1);
+}
+
+.helpline-icon {
+    color: var(--accent-color);
+    background: rgba(247, 37, 133, 0.1);
+}
+
+.category-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.category-description {
+    color: var(--light-text);
+    margin-bottom: 20px;
+}
+
+.category-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.category-link i {
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.category-link:hover i {
+    transform: translateX(5px);
+}
+/* Root Variables */
+:root {
+  --primary-color: #007bff;
+  --danger-color: #dc3545;
+  --light-text: #6c757d;
+}
+
+/* Blood Donor Board Section */
+.donor-section {
+  background: linear-gradient(135deg, #f5f7fb, #e9ecef);
+  padding: 80px 0;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--light-text);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Donor Board Container */
+.donor-board {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Filter Buttons */
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 2px solid #e9ecef;
+  background: white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* Donor List Scrollable */
+#donorList {
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Donor Card */
+.donor-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.donor-card:hover {
+  transform: translateX(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Donor Avatar */
+.donor-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-right: 20px;
+  object-fit: cover;
+}
+
+/* Donor Info */
+.donor-info {
+  flex-grow: 1;
+}
+
+.donor-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.donor-details {
+  color: var(--light-text);
+  font-size: 0.9rem;
+}
+
+/* Blood Group Badge */
+.blood-group {
+  background: var(--danger-color);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+/* AI Assistant */
+.ai-section {
+    padding: 80px 0;
+}
+
+.ai-container {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.ai-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.ai-icon {
+    font-size: 2.5rem;
+    margin-right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 50%;
+}
+
+.ai-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.ai-description {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.ai-chat {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.ai-message, .user-message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+}
+
+.ai-message {
+    background: rgba(255, 255, 255, 0.2);
+    align-self: flex-start;
+}
+
+.user-message {
+    background: rgba(255, 255, 255, 0.3);
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.ai-input-container {
+    display: flex;
+    gap: 10px;
+}
+
+.ai-input {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    color: white;
+    outline: none;
+}
+
+.ai-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.ai-send-btn {
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ai-send-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Map Section */
+.map-section {
+    padding: 80px 0;
+    background: #f5f7fb;
+}
+
+.map-container {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    height: 500px;
+    position: relative;
+    cursor: pointer;
+}
+
+.map-overlay {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 300px;
+}
+
+.map-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.map-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.map-filter {
+    padding: 5px 10px;
+    background: var(--light-bg);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.map-filter:hover, .map-filter.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Fullscreen Map */
+.fullscreen-map {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+}
+
+.fullscreen-map.active {
+    display: flex;
+}
+
+.map-header {
+    background-color: white;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1001;
+}
+
+.map-title-fullscreen {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.close-map-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark-text);
+}
+
+.map-body {
+    flex-grow: 1;
+    position: relative;
+}
+
+.map-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1002;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 250px;
+}
+
+.radius-selector {
+    margin-bottom: 15px;
+}
+
+.radius-selector label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.radius-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.radius-input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.radius-unit {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background: #f1f3f5;
+    border-radius: 8px;
+}
+
+.map-filter-fullscreen {
+    margin-bottom: 15px;
+}
+
+.map-filter-fullscreen label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.map-filter-fullscreen select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.apply-filters-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.apply-filters-btn:hover {
+    background: var(--secondary-color);
+}
+
+.places-list {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+    max-height: 40%;
+    overflow-y: auto;
+    z-index: 1002;
+}
+
+.places-list-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.places-list-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.places-count {
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+}
+
+.place-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f3f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.place-info {
+    flex-grow: 1;
+}
+
+.place-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.place-address {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.place-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.place-action-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.route-btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+.route-btn:hover {
+    background: var(--secondary-color);
+}
+
+.info-btn {
+    background: #e9ecef;
+    color: var(--dark-text);
+}
+
+.info-btn:hover {
+    background: #dee2e6;
+}
+
+/* Map Button */
+.map-button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.map-button:hover {
+    background: var(--secondary-color);
+}
+
+.map-button i {
+    margin-right: 8px;
+}
+
+/* Current Location Button */
+.current-location-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    z-index: 1002;
+    transition: all 0.3s ease;
+}
+
+.current-location-btn:hover {
+    transform: scale(1.1);
+}
+
+.current-location-btn i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+/* Footer */
+footer {
+    background: var(--dark-text);
+    color: white;
+    padding: 50px 0 30px;
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.footer-logo i {
+    margin-right: 8px;
+    color: var(--accent-color);
+}
+
+.footer-description {
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background: var(--primary-color);
+    transform: translateY(-5px);
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        border-radius: 15px;
+    }
+    
+    .search-input {
+        border-radius: 15px;
+        width: 100%;
+    }
+    
+    .search-btn, .voice-btn {
+        width: 100%;
+        border-radius: 15px;
+        margin: 5px 0;
+    }
+    
+    .filter-container {
+        justify-content: center;
+    }
+    
+    .donor-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .donor-avatar {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .ai-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .ai-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .map-controls {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 15px;
+        width: auto;
+    }
+    
+    .places-list {
+        max-height: 50%;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Pulse Animation for Blood Group */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(251, 86, 7, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(251, 86, 7, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(251, 86, 7, 0);
+    }
+}
+
+.blood-group {
+    animation: pulse 2s infinite;
+}
+
+/* Leaflet Map Styles */
+#map {
+    height: 100%;
+    width: 100%;
+}
+
+#fullscreenMapContainer {
+    height: 100%;
+    width: 100%;
+}
+
+.custom-marker {
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.hospital-marker {
+    background-color: var(--danger-color);
+}
+
+.school-marker {
+    background-color: var(--primary-color);
+}
+
+.shelter-marker {
+    background-color: var(--warning-color);
+}
+
+.helpline-marker {
+    background-color: var(--accent-color);
+}
+
+.donor-marker {
+    background-color: var(--danger-color);
+}
